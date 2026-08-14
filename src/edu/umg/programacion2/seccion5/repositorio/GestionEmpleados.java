@@ -92,8 +92,13 @@ public class GestionEmpleados {
 	 * </ul>
 	 */
 	public double calcularNominaTotal() {
-		// TODO: completar
-		return 0.0;
+	    double total = 0.0;
+
+	    for (int i = 0; i < cantidad; i++) {
+	        total += empleados[i].calcularSalarioMensual();
+	    }
+
+	    return total;
 	}
 
 	/**
@@ -153,7 +158,8 @@ public class GestionEmpleados {
 	 * <li>No usa Map, HashMap ni ninguna clase de java.util: solo
 	 * arreglos.</li>
 	 * <li>No imprime nada si no hay empleados cargados.</li>
-	 * <li>Cada tipo aparece una sola vez en la salida, con el conteo
+	 * <li>Cada 
+	 * tipo aparece una sola vez en la salida, con el conteo
 	 * correcto.</li>
 	 * </ul>
 	 */
