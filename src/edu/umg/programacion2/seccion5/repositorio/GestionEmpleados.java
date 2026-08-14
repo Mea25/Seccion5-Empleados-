@@ -216,6 +216,32 @@ public class GestionEmpleados {
 	 * uno de {@code int}.
 	 */
 	public void mostrarNominaPorTipo() {
-		// TODO: completar (opcional)
+	    String[] tipos = new String[cantidad];
+	    double[] nominas = new double[cantidad];
+	    int tiposEncontrados = 0;
+
+	    for (int i = 0; i < cantidad; i++) {
+	        String tipo = empleados[i].getTipo();
+	        int posicion = -1;
+
+	        for (int j = 0; j < tiposEncontrados; j++) {
+	            if (tipos[j].equals(tipo)) {
+	                posicion = j;
+	                break;
+	            }
+	        }
+
+	        if (posicion != -1) {
+	            nominas[posicion] += empleados[i].calcularSalarioMensual();
+	        } else {
+	            tipos[tiposEncontrados] = tipo;
+	            nominas[tiposEncontrados] = empleados[i].calcularSalarioMensual();
+	            tiposEncontrados++;
+	        }
+	    }
+
+	    for (int i = 0; i < tiposEncontrados; i++) {
+	        System.out.printf("%s: Q%.2f%n", tipos[i], nominas[i]);
+	    }
 	}
 }
